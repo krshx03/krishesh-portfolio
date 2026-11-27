@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  --bg-page: #f2efe9;
+  --bg-elevated: #faf8f4;
+  --bg-pill: rgba(255, 255, 255, 0.72);
+  --bg-door-wall: #e6e2da;
+  --text-main: #181715;
+  --text-muted: #6c6861;
+  --border-soft: rgba(24, 23, 21, 0.11);
+  --shadow-card: 0 18px 44px rgba(24, 20, 16, 0.1);
+}
+
+.dark {
+  --bg-page: #141312;
+  --bg-elevated: #1e1c1a;
+  --bg-pill: rgba(34, 31, 29, 0.82);
+  --bg-door-wall: #1a1817;
+  --text-main: #f4f1eb;
+  --text-muted: #9e978e;
+  --border-soft: rgba(244, 241, 235, 0.12);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+}
+
+/* Fluted vertical slats for the arched 3D doors */
+.door-fluted {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 2px,
+    rgba(0, 0, 0, 0.14) 2px,
+    rgba(0, 0, 0, 0.14) 7px
+  );
+}
+
+/* Realistic brushed brass plaque */
+.brass-plaque {
+  background: linear-gradient(135deg, #e5cf94 0%, #c8a85c 45%, #dfca8a 75%, #b39144 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Spiral notebook bottom stacked pages shadow */
+.notepad-stack {
+  box-shadow:
+    0 3px 0 #e3dfd7,
+    0 5px 0 #1c1917,
+    0 8px 0 #d9d4cb,
+    0 10px 0 #1c1917,
+    0 18px 34px rgba(0, 0, 0, 0.22);
+}
+
+/* Subtle timeline dot matrix */
+.timeline-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Paper & scrapbook utilities used by folio sections */
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.paper-sheet {
+  background: #fcf9f2;
+  border: 1px solid #e2d5c1;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(24, 20, 16, 0.08);
+}
+
+.paper-ruled {
+  background-image: repeating-linear-gradient(
+    transparent 0 31px,
+    rgba(30, 63, 90, 0.1) 31px 32px
+  );
+}
+
+.paper-kraft {
+  background: #e8ddc8;
+  border: 1px solid #c9b99a;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(24, 20, 16, 0.06);
+}
+
+.paper-polaroid {
+  background: #fcf9f2;
+  border: 1px solid #e2d5c1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  border-radius: 6px;
+}
+
+.washi-tape {
+  background: rgba(196, 69, 43, 0.3);
+  border-left: 1px dashed rgba(196, 69, 43, 0.5);
+  border-right: 1px dashed rgba(196, 69, 43, 0.5);
+}
